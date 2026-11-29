@@ -10,7 +10,3 @@ class RxConceptRepository(ABC):
 
     @abstractmethod
     async def upsert_many(self, concepts: list[RxConcept]) -> int: ...
-
-    @abstractmethod
-    async def all_ingredient_map(self) -> dict[str, list[str]]:
-        """product rxcui -> ingredient rxcuis for every cached concept."""

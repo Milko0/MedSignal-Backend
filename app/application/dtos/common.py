@@ -23,10 +23,6 @@ def disclaimed(data):
     return {"data": data, "meta": Meta(disclaimer=DISCLAIMER)}
 
 
-class MessageResponse(BaseModel):
-    message: str
-
-
 DEFAULT_PAGE_SIZE = 10
 MAX_PAGE_SIZE = 100
 

@@ -1,7 +1,7 @@
 # MedSignal Backend
 
 FastAPI service of **MedSignal v2** (drug safety and shortage intelligence). It cross-analyses openFDA FAERS adverse event
-reports, DailyMed / openFDA labels, openFDA shortages and recalls, and RxNorm names to provide early signal detection (PRR),
+reports, openFDA labels, openFDA shortages and recalls, and RxNorm names to provide early signal detection (PRR),
 label-gap candidates, shortage substitution advice and personalised alerts.
 
 > Reports are voluntary and unverified. They show a statistical signal, not proof of causation. Every signal and
@@ -65,7 +65,7 @@ MedSignal-Backend/
 │   ├── domain/                      # Pure Python (+ pydantic), no framework imports
 │   │   ├── entities/                # drug, rx_concept, product, label, shortage, recall, report, name_mapping,
 │   │   │                            # signal, alert, user, ingestion_run, excluded_term, enums
-│   │   ├── value_objects/           # rxcui, ndc (to_ndc11), unii, set_id, quarter, reaction_term,
+│   │   ├── value_objects/           # ndc (to_ndc11), quarter, reaction_term,
 │   │   │                            # contingency_table, pair_counts
 │   │   ├── services/                # signal_calculator, emerging_signal_policy, label_gap_matcher,
 │   │   │                            # alternative_ranker, shortage_diff, shortage_summary, date_parser,
@@ -107,7 +107,7 @@ MedSignal-Backend/
 │   │   │   ├── key_schema.py        # The only place where key strings are built
 │   │   │   └── stores/              # shortage_status, follow, alert, counter, revoked_token
 │   │   ├── external/                # http (retry, backoff, rate limit), openfda_client, rxnorm_client,
-│   │   │                            # rxnorm_normalizer (disk cache), dailymed_client, file_feeds
+│   │   │                            # rxnorm_normalizer (disk cache), file_feeds
 │   │   └── sync/                    # change_stream_projector, checkpoint_store (resume token)
 │   └── presentation/
 │       └── api/
@@ -122,8 +122,7 @@ MedSignal-Backend/
 │   ├── unit/                        # domain, transformers, pipeline, infrastructure,
 │   │                                # test_signal_calculator, test_key_schema, test_security
 │   ├── integration/                 # test_api.py, dataset round trip
-│   ├── conformance/                 # test_port_contract.py: every storage adapter must pass it
-│   └── e2e/                         # to be written against the compose databases
+│   └── conformance/                 # test_port_contract.py: every storage adapter must pass it
 ├── scripts/
 │   ├── download_raw.py              # shortages, NDC, labels, recalls -> data/raw
 │   ├── download_faers.py            # FAERS partitions
@@ -133,8 +132,7 @@ MedSignal-Backend/
 │   ├── check_cluster.py             # end-to-end test of the Docker cluster: alerts, replays, MongoDB and Redis failover
 │   ├── benchmark_indexes.py         # explain() before/after indexes
 │   ├── benchmark_cluster.py         # write concern, read preference, staleness, Redis WAIT, failover tests
-│   ├── create_admin.py              # first administrator (admins cannot be created from the web)
-│   └── medsignal_api_check.py       # live API sanity checks
+│   └── create_admin.py              # first administrator (admins cannot be created from the web)
 ├── deploy/
 │   ├── docker-compose.local.yml     # MongoDB x3, Redis x3, Sentinels (+ `seed` and `app` profiles)
 │   ├── mongo/init-replica.sh
@@ -204,7 +202,7 @@ from the code, so it is never out of date. Endpoints are not listed here on purp
 and names its requirement ID (FR-xx) in its summary.
 
 Roles: **Guest** (no token: search, Drug 360, trend, label gaps, signals, statistics, alternatives), **User** (JWT: my medicines,
-alerts, profile, logout), **Admin** (JWT with role `admin`: everything under `/api/admin`, used only through Swagger).
+alerts, profile, logout), **Admin** (JWT with role `admin`: everything under `/api/admin`, from the frontend's Admin area or Swagger).
 Registration always creates a `user` (the role field is ignored) and `/api/admin` answers 401 without a token and 403 to
 any non-admin, so an admin cannot be made from the web. The first admin is created on the server:
 `python scripts/create_admin.py --username admin --email admin@medsignal.local` (asks the password; `--promote <name>`
@@ -290,7 +288,7 @@ the worker runs `Reconcile` every 10 minutes instead (no signal alerts).
 | Models, DTOs, settings | Pydantic v2, pydantic-settings |
 | Document DB | MongoDB 7 (replica set of 3). Driver: PyMongo async API (Motor is end-of-life); either works behind the ports |
 | Key-value DB | Redis 7 (primary, 2 replicas, Sentinel) with redis-py asyncio |
-| External data | httpx with retry, backoff and rate limit: openFDA, RxNav / RxClass, DailyMed |
+| External data | httpx with retry, backoff and rate limit: openFDA, RxNav / RxClass |
 | Background jobs | APScheduler, MongoDB change streams |
 | Security | bcrypt (hashing), PyJWT (tokens), role checks per endpoint |
 | Tests | pytest, pytest-asyncio, FastAPI TestClient, httpx MockTransport, fakeredis |
@@ -432,7 +430,6 @@ Keep `data/cache` too if you will rebuild: it holds every RxNav answer.
 | `tests/unit` | Domain rules and PRR (4.87 / 4.48 / about 1609), transformers on every source shape, pipeline, external clients with a mock transport, key schema, security |
 | `tests/integration` | OpenAPI paths, the API over a synthetic dataset, role protection of the admin area, dataset round trip |
 | `tests/conformance` | `test_port_contract.py`: the memory adapters and the MongoDB + Redis adapters pass the same assertions |
-| `tests/e2e` | To be written against the compose databases |
 
 What the tests prove: the 2x2 counts and PRR of a synthetic world to the unit, cache-aside and idempotent event handling (a replayed
 shortage poll creates no new alerts), alerts expiring after 30 days, typo tolerant search.

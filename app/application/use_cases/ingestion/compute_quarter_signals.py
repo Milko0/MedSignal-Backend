@@ -36,9 +36,6 @@ class ComputeQuarterSignals:
         self.reports, self.signals, self.labels = reports, signals, labels
         self.excluded_terms, self.clock = excluded_terms, clock
 
-    async def _label_texts(self) -> dict[str, str]:
-        return {}
-
     async def execute(self, quarter: str, role_filter: RoleFilter = RoleFilter.SUSPECT, min_a: int = 3) -> SignalRunStats:
         excluded = await self.excluded_terms.as_set()
         pc = await self.reports.pair_counts(quarter, role_filter, excluded)

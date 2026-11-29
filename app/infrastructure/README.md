@@ -6,7 +6,7 @@ Adapters that implement the ports.
 
 - PyMongo async API (`AsyncMongoClient`), `IndexModel`
 - redis-py asyncio (+ Sentinel)
-- httpx (openFDA, RxNorm, DailyMed)
+- httpx (openFDA, RxNorm)
 - APScheduler (daily jobs)
 
 ## Rules
@@ -23,5 +23,5 @@ Adapters that implement the ports.
 | `database_container.py` | `STORAGE_BACKEND=databases`: wires the Mongo + Redis adapters |
 | `mongodb/` | Client (w=majority), indexes, repositories, aggregation pipelines |
 | `redis/` | Client (single node or Sentinel), key schema, stores (implemented) |
-| `external/` | openFDA, RxNorm, DailyMed clients, bulk file feeds |
+| `external/` | openFDA and RxNorm clients, bulk file feeds |
 | `sync/` | Change-stream projector and resume-token checkpoint (run by `app/worker.py`) |
