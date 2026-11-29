@@ -11,7 +11,6 @@ Automated tests.
 
 - `unit/`: domain and key schema, no I/O.
 - `integration/`: API against the app object.
-- `e2e/`: with the docker compose databases (to be written).
 
 ## Contents
 

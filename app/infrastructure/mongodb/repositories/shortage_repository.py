@@ -1,5 +1,5 @@
 from app.application.ports.shortage_repository import ShortageRepository
-from app.domain.entities.shortage import ShortageEvent, ShortageRecord
+from app.domain.entities.shortage import ShortageRecord
 from app.infrastructure.mongodb.documents import from_doc, replace_many, to_doc
 
 
@@ -40,7 +40,3 @@ class MongoShortageRepository(ShortageRepository):
 
     async def find_by_ingredient(self, ingredient_rxcui):
         return [self._load(d) async for d in self.col.find({"ingredient_rxcuis": ingredient_rxcui})]
-
-    async def events_for_ingredient(self, ingredient_rxcui, limit=100):
-        cursor = self.events.find({"ingredient_rxcuis": ingredient_rxcui}, sort=[("at", -1)], limit=limit)
-        return [from_doc(ShortageEvent, d) async for d in cursor]

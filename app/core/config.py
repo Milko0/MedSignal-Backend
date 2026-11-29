@@ -13,7 +13,6 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     app_name: str = "MedSignal API"
-    environment: str = "local"
     cors_origins: str = "http://localhost:5173"
 
     # "memory" = JSON Lines files in DATA_DIR (reference adapters); "databases" = Mongo + Redis (teammates)
@@ -43,7 +42,6 @@ class Settings(BaseSettings):
     openfda_base_url: str = "https://api.fda.gov"
     openfda_api_key: str | None = None
     rxnorm_base_url: str = "https://rxnav.nlm.nih.gov/REST"
-    dailymed_base_url: str = "https://dailymed.nlm.nih.gov/dailymed/services/v2"
     http_timeout_seconds: float = 60.0
     http_max_retries: int = 4
     rxnorm_requests_per_second: float = 15.0  # RxNav allows 20/s per IP; requests overlap, so latency is hidden

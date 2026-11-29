@@ -18,7 +18,7 @@ The innermost layer. Pure Python: it must run and be tested without FastAPI, Mon
 | Item | Role |
 |---|---|
 | `entities/` | Drug, report, label, shortage, signal, user, alert |
-| `value_objects/` | ContingencyTable (2x2), Rxcui, Quarter, ReactionTerm |
+| `value_objects/` | ContingencyTable (2x2), PairCounts, Quarter, Ndc, reaction_term |
 | `services/signal_calculator.py` | PRR, CI lower, chi-square, Evans rule (FR-04) |
 | `services/emerging_signal_policy.py` | FR-06 |
 | `services/label_gap_matcher.py` | FR-07 (full / partial / gap) |

@@ -1,4 +1,4 @@
-"""Port: DailyMed / openFDA labels (one document per set id)."""
+"""Port: openFDA labels (one document per set id)."""
 from abc import ABC, abstractmethod
 
 from app.domain.entities.enums import ProductType

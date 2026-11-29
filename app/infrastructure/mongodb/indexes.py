@@ -24,7 +24,6 @@ INDEXES: dict[str, list[IndexModel]] = {
     "products": [IndexModel([("ingredient_rxcuis", ASC), ("dosage_form", ASC)], name="ingredient_form")],
     "labels": [IndexModel([("ingredient_rxcuis", ASC), ("product_type", ASC)], name="ingredient_type")],
     "shortages": [IndexModel([("ingredient_rxcuis", ASC)], name="ingredient")],
-    "shortage_events": [IndexModel([("ingredient_rxcuis", ASC), ("at", DESC)], name="ingredient_at")],
     "recalls": [
         IndexModel([("link.ingredient_rxcuis", ASC), ("link.status", ASC)], name="linked"),
         IndexModel([("link.candidates.rxcui", ASC)], name="candidates"),

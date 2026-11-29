@@ -1,5 +1,4 @@
 """RxNav REST: thin raw client. Endpoints used here were exercised by the schema profiler run of 10 Nov 2026."""
-import urllib.parse
 
 from app.core.config import Settings
 from app.infrastructure.external.http import HttpFetcher
@@ -28,8 +27,3 @@ class RxNavClient:
 
     async def ndcs(self, rxcui: str) -> dict:
         return await self.http.get_json(f"{self.base}/rxcui/{rxcui}/ndcs.json", allow_404=True) or {}
-
-    async def rxcui_by_unii(self, unii: str) -> dict:
-        """UNVERIFIED route (open question 2 of the plan): test it before relying on it."""
-        return await self.http.get_json(f"{self.base}/rxcui.json", {"idtype": "UNII", "id": urllib.parse.quote(unii)},
-                                        allow_404=True) or {}

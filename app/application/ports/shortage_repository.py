@@ -27,6 +27,3 @@ class ShortageRepository(ABC):
 
     @abstractmethod
     async def find_by_ingredient(self, ingredient_rxcui: str) -> list[ShortageRecord]: ...
-
-    @abstractmethod
-    async def events_for_ingredient(self, ingredient_rxcui: str, limit: int = 100) -> list[ShortageEvent]: ...

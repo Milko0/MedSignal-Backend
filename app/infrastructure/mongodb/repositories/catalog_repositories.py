@@ -22,9 +22,6 @@ class MongoRxConceptRepository(RxConceptRepository):
     async def upsert_many(self, concepts):
         return await replace_many(self.col, [to_doc(c, "rxcui") for c in concepts])
 
-    async def all_ingredient_map(self):
-        return {d["_id"]: d.get("ingredient_rxcuis", []) async for d in self.col.find({}, {"ingredient_rxcuis": 1})}
-
 
 class MongoProductRepository(ProductRepository):
     """`products`, `_id` = product_ndc, packages embedded."""

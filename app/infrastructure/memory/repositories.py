@@ -80,9 +80,6 @@ class MemoryRxConceptRepository(RxConceptRepository):
             self._d[c.rxcui] = c
         return len(concepts)
 
-    async def all_ingredient_map(self):
-        return {r: c.ingredient_rxcuis for r, c in self._d.items()}
-
 
 class MemoryProductRepository(ProductRepository):
     def __init__(self) -> None:
@@ -177,10 +174,6 @@ class MemoryShortageRepository(ShortageRepository):
 
     async def find_by_ingredient(self, ingredient_rxcui):
         return [r for r in self._current.values() if ingredient_rxcui in r.ingredient_rxcuis]
-
-    async def events_for_ingredient(self, ingredient_rxcui, limit=100):
-        ev = [e for e in self._events if ingredient_rxcui in e.ingredient_rxcuis]
-        return sorted(ev, key=lambda e: e.at, reverse=True)[:limit]
 
 
 class MemoryRecallRepository(RecallRepository):
